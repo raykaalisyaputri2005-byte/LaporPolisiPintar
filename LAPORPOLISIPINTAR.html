@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaporPolisiPintar - Literasi Proses Pidana</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* === CSS STYLING === */
+        :root {
+            --primary: #0a3d62;
+            --secondary: #3c6382;
+            --accent: #f6b93b;
+            --light: #f1f2f6;
+            --dark: #2f3640;
+            --success: #2ed573;
+            --danger: #ff4757;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--accent); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .hero {
+            background: linear-gradient(rgba(10, 61, 98, 0.8), rgba(10, 61, 98, 0.8)), url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin: 0 auto 2rem; }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+
+        .container { padding: 3rem 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 2rem; color: var(--primary); font-size: 2rem;}
+
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h3 { color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        
+        /* Alur Pidana */
+        .alur-container {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .alur-step {
+            text-align: center;
+            position: relative;
+            flex: 1;
+        }
+
+        .alur-step:not(:last-child)::after {
+            content: '\f061';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -10px;
+            top: 20px;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 10px;
+        }
+
+        /* Simulasi & Checklist */
+        .interactive-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        
+        #hasil-simulasi {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4fd;
+            border-left: 5px solid var(--primary);
+            display: none;
+        }
+
+        /* Checklist */
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .check-item:hover { background: #e2e8f0; }
+        .check-item.done { text-decoration: line-through; color: gray; }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            nav ul { display: none; } /* Simplified for mobile */
+            .alur-container { flex-direction: column; gap: 30px; }
+            .alur-step:not(:last-child)::after {
+                content: '\f063';
+                right: 50%;
+                top: 70px;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-building-shield"></i>
+            LaporPolisiPintar
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#edukasi">Edukasi KUHAP</a></li>
+                <li><a href="#hak">Hak Tersangka & Korban</a></li>
+                <li><a href="#simulasi">Simulasi Lapor</a></li>
+                <li><a href="#checklist">Checklist Bukti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Pahami Hukum, Lindungi Hak Anda</h1>
+        <p>Aplikasi literasi digital proses pidana pertama. Pahami perbedaan laporan dan pengaduan, ketahui alur pidana, dan siapkan bukti Anda sebelum ke kantor polisi.</p>
+        <a href="#simulasi" class="btn">Mulai Simulasi Laporan</a>
+    </div>
+
+    <div class="container" id="edukasi">
+        <h2 class="section-title">Edukasi Hukum Dasar</h2>
+        
+        <div class="grid-2">
+            <div class="card">
+                <h3><i class="fa-solid fa-file-signature"></i> Laporan (Delik Biasa)</h3>
+                <p>Pemberitahuan oleh seseorang karena hak/kewajiban UU kepada pejabat berwenang tentang suatu peristiwa pidana.</p>
+                <ul>
+                    <li>Siapa saja boleh melaporkan.</li>
+                    <li><strong>Tidak bisa dicabut</strong> meskipun sudah berdamai (proses hukum tetap jalan).</li>
+                    <li>Contoh: Pembunuhan, Perampokan, Narkoba.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-user-shield"></i> Pengaduan (Delik Aduan)</h3>
+                <p>Pemberitahuan disertai permintaan oleh pihak yang berkepentingan agar menindak pelaku pidana.</p>
+                <ul>
+                    <li>Hanya korban/pihak yang dirugikan yang bisa lapor.</li>
+                    <li><strong>Bisa dicabut</strong> kembali (biasanya dalam 3 bulan setelah mengadu).</li>
+                    <li>Contoh: Pencemaran nama baik, Perzinahan.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin: 3rem 0 1rem; color: var(--primary);">Alur Proses Pidana (KUHAP)</h3>
+        <div class="alur-container">
+            <div class="alur-step">
+                <div class="step-icon"><i class="fa-solid fa-building-shield"></i></div>
+                <h4>1. Lapor Polisi</h4>
+                <p style="font-size: 0.9rem;">Di Sentra Pelayanan Kepolisian Terpadu (SPKT).</p>
+            </div>
+            <div class="alur-step">
+                <div class="step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h4>2. Penyelidikan & Penyidikan</h4>
+                <p style="font-size: 0.9rem;">Pencarian alat bukti dan penetapan tersangka.</p>
+            </div>
+            <div class="alur-step">
+                <div class="step-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h4>3. Penuntutan</h4>
+                <p style="font-size: 0.9rem;">Berkas (P21) dilimpahkan ke Kejaksaan (Jaksa).</p>
+            </div>
+            <div class="alur-step">
+                <div class="step-icon"><i class="fa-solid fa-gavel"></i></div>
+                <h4>4. Persidangan</h4>
+                <p style="font-size: 0.9rem;">Hakim memutus perkara di Pengadilan.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="hak">
+        <h2 class="section-title">Pemenuhan Hak Asasi Menurut KUHAP</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3><i class="fa-solid fa-handcuffs"></i> Hak Tersangka</h3>
+                <p>Meski berstatus tersangka, seseorang tetap dilindungi HAM-nya:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Praduga Tak Bersalah:</strong> Dianggap tidak bersalah sampai ada vonis hakim.</li>
+                    <li><strong>Bantuan Hukum:</strong> Berhak didampingi pengacara sejak awal pemeriksaan. Jika ancaman di atas 5 tahun, negara wajib menyediakan pengacara.</li>
+                    <li><strong>Bebas dari Penyiksaan:</strong> Berhak memberikan keterangan secara bebas tanpa tekanan/intimidasi.</li>
+                    <li><strong>Kunjungan:</strong> Hak dikunjungi keluarga dan dokter.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-heart-circle-check"></i> Hak Korban</h3>
+                <p>Korban kejahatan memiliki perlindungan hukum khusus:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Informasi Kasus:</strong> Berhak menerima Surat Pemberitahuan Perkembangan Hasil Penyidikan (SP2HP).</li>
+                    <li><strong>Perlindungan Saksi:</strong> Hak dilindungi oleh Lembaga Perlindungan Saksi dan Korban (LPSK) jika ada ancaman.</li>
+                    <li><strong>Restitusi:</strong> Berhak menuntut ganti kerugian atas penderitaan/harta yang hilang akibat kejahatan.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="simulasi">
+        <h2 class="section-title">Simulasi Pembuatan Laporan Polisi</h2>
+        <div class="interactive-box">
+            <p style="margin-bottom: 20px;">Isi skenario di bawah ini untuk mengetahui langkah apa yang harus Anda lakukan dan dokumen apa yang harus disiapkan ke SPKT.</p>
+            
+            <div class="form-group">
+                <label>Pilih Kasus / Kejadian:</label>
+                <select id="sim-kasus" class="form-control">
+                    <option value="">-- Pilih Jenis Kejadian --</option>
+                    <option value="pencurian">Kehilangan/Pencurian Kendaraan (Motor/Mobil)</option>
+                    <option value="penipuan_online">Penipuan Online / E-Commerce</option>
+                    <option value="pencemaran">Pencemaran Nama Baik di Sosmed</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Apakah Anda mengetahui siapa pelakunya?</label>
+                <select id="sim-pelaku" class="form-control">
+                    <option value="tahu">Ya, Saya tahu/mencurigai seseorang</option>
+                    <option value="tidak">Tidak, pelaku tidak diketahui (Anonim)</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="prosesSimulasi()" style="width: 100%; margin-top: 10px;">Lihat Rekomendasi Laporan</button>
+
+            <div id="hasil-simulasi">
+                <!-- Hasil simulasi akan muncul menggunakan JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="checklist">
+        <h2 class="section-title">Checklist Persiapan Bukti & Dokumen</h2>
+        <p style="text-align: center; margin-bottom: 20px;">Centang dokumen yang sudah Anda siapkan sebelum berangkat ke Kantor Polisi. <em>"No Bukti, No Laporan"</em></p>
+        
+        <div class="interactive-box grid-2">
+            <div>
+                <h4 style="margin-bottom: 15px; color: var(--secondary);">Dokumen Wajib (Semua Kasus)</h4>
+                <label class="check-item">
+                    <input type="checkbox" onclick="toggleStrike(this)"> KTP Asli & Fotokopi Pelapor
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" onclick="toggleStrike(this)"> Identitas Saksi (Minimal 2 orang yang melihat/mengetahui)
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" onclick="toggleStrike(this)"> Kronologi Kejadian Tertulis (Kapan, Dimana, Siapa, Apa yang terjadi)
+                </label>
+            </div>
+            
+            <div>
+                <h4 style="margin-bottom: 15px; color: var(--secondary);">Dokumen Tambahan (Sesuai Kasus)</h4>
+                <label class="check-item">
+                    <input type="checkbox" onclick="toggleStrike(this)"> <strong>Kasus Kendaraan:</strong> BPKB dan STNK Asli/Fotokopi legalisir leasing
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" onclick="toggleStrike(this)"> <strong>Kasus Penipuan:</strong> Bukti Transfer Bank (Mutasi Rekening)
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" onclick="toggleStrike(this)"> <strong>Kasus Cyber/Sosmed:</strong> Screenshot percakapan yang dicetak (Print Out)
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" onclick="toggleStrike(this)"> <strong>Kasus Penganiayaan:</strong> Surat Hasil Visum et Repertum dari Rumah Sakit
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 LaporPolisiPintar - Literasi Digital Proses Pidana</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">Aplikasi ini dirancang khusus untuk keperluan edukasi akademik dan bukan merupakan nasihat hukum resmi.</p>
+    </footer>
+
+    <!-- === JAVASCRIPT === -->
+    <script>
+        // Fungsi untuk Simulasi Laporan Polisi
+        function prosesSimulasi() {
+            const kasus = document.getElementById('sim-kasus').value;
+            const pelaku = document.getElementById('sim-pelaku').value;
+            const hasilDiv = document.getElementById('hasil-simulasi');
+            
+            if(!kasus) {
+                alert("Silakan pilih kasus/kejadian terlebih dahulu!");
+                return;
+            }
+
+            let judul = "";
+            let jenis = "";
+            let rekomendasi = "";
+
+            if(kasus === 'pencurian') {
+                judul = "Tindak Pidana Pencurian (Pasal 362 KUHP)";
+                jenis = "Ini adalah <strong>Laporan (Delik Biasa)</strong>.";
+                rekomendasi = "Segera datangi SPKT Polsek/Polres terdekat tempat kejadian perkara. <strong>Wajib dibawa:</strong> KTP, BPKB asli, dan STNK asli. Jika motor masih kredit, minta surat pengantar dan fotokopi BPKB legalisir dari pihak Leasing.";
+            } else if (kasus === 'penipuan_online') {
+                judul = "Tindak Pidana Penipuan Transaksi Elektronik (UU ITE)";
+                jenis = "Ini adalah <strong>Laporan (Delik Biasa)</strong>.";
+                rekomendasi = "Datangi SPKT Polres/Polda tingkat daerah (bukan Polsek karena ini kejahatan siber). <strong>Wajib dibawa:</strong> KTP, Print Out Mutasi Rekening Bank, dan Print Out Screenshot percakapan lengkap dari awal hingga akhir.";
+            } else if (kasus === 'pencemaran') {
+                judul = "Pencemaran Nama Baik / Penghinaan (Pasal 310 KUHP / UU ITE)";
+                jenis = "Ini adalah <strong>Pengaduan (Delik Aduan)</strong>.";
+                rekomendasi = "Anda sebagai korban langsung HARUS datang sendiri melapor (tidak bisa diwakilkan kecuali dengan kuasa khusus). Laporan ini nantinya bisa Anda cabut jika sudah terjadi kesepakatan damai (Restorative Justice). Siapkan Print Out bukti postingan/komentar yang menyinggung.";
+            }
+
+            let tambahanPelaku = pelaku === 'tahu' ? 
+                "<br><br><strong>Catatan:</strong> Karena Anda mencurigai pelakunya, siapkan informasi identitas pelaku tersebut (Nama, akun, no HP, atau alamat) untuk memudahkan proses <em>Penyelidikan</em> polisi." : 
+                "<br><br><strong>Catatan:</strong> Karena pelaku anonim/tidak diketahui, polisi akan melakukan <em>Penyelidikan</em> terlebih dahulu mengumpulkan alat bukti untuk mencari tahu tersangkanya.";
+
+            hasilDiv.style.display = "block";
+            hasilDiv.innerHTML = `
+                <h3 style="color: var(--primary); margin-bottom:10px;">Hasil Analisis Simulasi:</h3>
+                <p><strong>Klasifikasi:</strong> ${judul}</p>
+                <p><strong>Jenis:</strong> ${jenis}</p>
+                <p style="margin-top:10px;"><strong>Tindakan yang harus dilakukan:</strong><br> ${rekomendasi}</p>
+                <p>${tambahanPelaku}</p>
+                <p style="margin-top:15px; font-weight:bold; color: var(--danger);">*Ingat: Membuat laporan palsu dapat dipidana sesuai Pasal 220 KUHP.</p>
+            `;
+        }
+
+        // Fungsi untuk interaksi Checklist Bukti
+        function toggleStrike(checkbox) {
+            const parentLabel = checkbox.parentElement;
+            if(checkbox.checked) {
+                parentLabel.classList.add('done');
+            } else {
+                parentLabel.classList.remove('done');
+            }
+        }
+
+        // Smooth Scrolling untuk Navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
